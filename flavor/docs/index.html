@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flavor Theme — Documentation</title>
+  <meta name="description" content="Documentation for Flavor, a Shopify theme for one-product DTC brands.">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:-apple-system,system-ui,sans-serif;background:#0A0A0A;color:#F5F5F5;line-height:1.7;-webkit-font-smoothing:antialiased}
+    a{color:#C8FF00;text-decoration:none}
+    a:hover{text-decoration:underline}
+    .header{border-bottom:1px solid #222;padding:20px 48px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(10,10,10,0.9);backdrop-filter:blur(20px);z-index:10}
+    .header__logo{font-weight:700;font-size:14px;letter-spacing:-0.02em;text-transform:uppercase;color:#F5F5F5;text-decoration:none}
+    .header__links{display:flex;gap:24px;font-size:13px}
+    .header__links a{color:#888}
+    .header__links a:hover{color:#F5F5F5;text-decoration:none}
+    .hero{padding:80px 48px 64px;border-bottom:1px solid #222}
+    .hero h1{font-size:clamp(36px,5vw,56px);font-weight:700;letter-spacing:-0.03em;margin-bottom:12px}
+    .hero p{color:#888;font-size:17px;max-width:560px}
+    .layout{display:grid;grid-template-columns:240px 1fr;max-width:1200px;margin:0 auto;min-height:calc(100vh - 200px)}
+    .sidebar{border-right:1px solid #222;padding:32px 24px;position:sticky;top:65px;height:fit-content;max-height:calc(100vh - 65px);overflow-y:auto}
+    .sidebar a{display:block;font-size:13px;color:#888;padding:6px 0;text-decoration:none;transition:color 0.15s}
+    .sidebar a:hover,.sidebar a.active{color:#F5F5F5}
+    .sidebar .section-title{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#555;margin:20px 0 8px;padding-top:16px;border-top:1px solid #222}
+    .sidebar .section-title:first-child{margin-top:0;padding-top:0;border-top:none}
+    .content{padding:48px;max-width:720px}
+    .content h2{font-size:24px;font-weight:700;letter-spacing:-0.02em;margin:48px 0 16px;padding-top:32px;border-top:1px solid #222}
+    .content h2:first-child{margin-top:0;padding-top:0;border-top:none}
+    .content h3{font-size:18px;font-weight:600;margin:32px 0 12px}
+    .content p{color:#CCC;margin-bottom:16px;font-size:15px}
+    .content ul,.content ol{margin:0 0 16px 20px;color:#CCC;font-size:15px}
+    .content li{margin-bottom:6px}
+    .content code{background:#1a1a1a;padding:2px 6px;border-radius:4px;font-size:13px;color:#C8FF00}
+    .content pre{background:#141414;border:1px solid #222;border-radius:8px;padding:16px;overflow-x:auto;margin:16px 0;font-size:13px;line-height:1.5}
+    .content pre code{background:none;padding:0}
+    .content table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+    .content th,.content td{text-align:left;padding:10px 16px;border-bottom:1px solid #222}
+    .content th{font-weight:600;color:#888;font-size:12px;text-transform:uppercase;letter-spacing:0.05em}
+    .badge{display:inline-block;font-size:11px;font-weight:500;padding:4px 10px;border-radius:100px;background:rgba(200,255,0,0.1);color:#C8FF00}
+    .footer{border-top:1px solid #222;padding:32px 48px;font-size:13px;color:#555;text-align:center}
+    @media(max-width:768px){
+      .layout{grid-template-columns:1fr}
+      .sidebar{display:none}
+      .hero,.content,.header{padding-left:24px;padding-right:24px}
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <a href="/" class="header__logo">Arif Dogan Studio</a>
+  <nav class="header__links">
+    <a href="/flavor/docs">Docs</a>
+    <a href="/flavor/support">Support</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Flavor Documentation</h1>
+  <p>Everything you need to set up and customize the Flavor Shopify theme. Built for one-product DTC brands.</p>
+</div>
+
+<div class="layout">
+  <nav class="sidebar">
+    <div class="section-title">Getting Started</div>
+    <a href="#installation">Installation</a>
+    <a href="#presets">Presets</a>
+    <a href="#theme-settings">Theme Settings</a>
+    <div class="section-title">Sections</div>
+    <a href="#hero">Hero</a>
+    <a href="#features">Features</a>
+    <a href="#scroll-story">Scroll Story</a>
+    <a href="#stats">Stats</a>
+    <a href="#ingredients">Ingredients</a>
+    <a href="#comparison">Comparison Table</a>
+    <a href="#video-reviews">Video Reviews</a>
+    <a href="#faq">FAQ</a>
+    <a href="#cta">CTA</a>
+    <a href="#custom-liquid">Custom Liquid</a>
+    <div class="section-title">Product Page</div>
+    <a href="#product">Product Section</a>
+    <a href="#selling-plans">Selling Plans</a>
+    <a href="#cart">Cart &amp; Drawer</a>
+    <div class="section-title">Other Pages</div>
+    <a href="#collection">Collection</a>
+    <a href="#blog">Blog &amp; Articles</a>
+    <a href="#search">Search</a>
+    <div class="section-title">Customization</div>
+    <a href="#colors">Colors</a>
+    <a href="#typography">Typography</a>
+    <a href="#layout-settings">Layout</a>
+    <a href="#localization">Localization</a>
+  </nav>
+
+  <main class="content">
+    <h2 id="installation">Installation</h2>
+    <p>After purchasing Flavor from the Shopify Theme Store:</p>
+    <ol>
+      <li>Go to <strong>Online Store &gt; Themes</strong> in your Shopify admin</li>
+      <li>Find Flavor in your theme library</li>
+      <li>Click <strong>Customize</strong> to open the theme editor</li>
+      <li>Choose a preset (Bold, Clean, or Natural) to start</li>
+    </ol>
+    <p>Flavor works out of the box with any Shopify plan. No apps required for core functionality.</p>
+
+    <h2 id="presets">Presets</h2>
+    <p>Flavor ships with 3 visual presets. You can switch between them in <strong>Theme Settings</strong>.</p>
+    <table>
+      <tr><th>Preset</th><th>Vibe</th><th>Best for</th></tr>
+      <tr><td><strong>Bold</strong></td><td>Dark, acid green accent</td><td>Tech, fitness, biohacking</td></tr>
+      <tr><td><strong>Clean</strong></td><td>Light, black accent, subtle</td><td>Beauty, wellness, food</td></tr>
+      <tr><td><strong>Natural</strong></td><td>Warm dark, amber/gold accent</td><td>Sustainable, artisan, eco</td></tr>
+    </table>
+    <p>Each preset sets colors, fonts, and spacing. You can further customize everything after selecting a preset.</p>
+
+    <h2 id="theme-settings">Theme Settings</h2>
+    <p>Access via <strong>Customize &gt; Theme Settings</strong> (gear icon at bottom of sidebar).</p>
+
+    <h3>Typography</h3>
+    <p>Choose separate fonts for headings and body text. Adjust the size scale (80%–150%) to make text larger or smaller globally.</p>
+
+    <h3>Colors</h3>
+    <p>Set your primary color scheme (background, text, accent, borders) and an alternate scheme used for dark/light section toggles.</p>
+
+    <h3>Layout</h3>
+    <ul>
+      <li><strong>Page width</strong> — Narrow (75rem), Standard (90rem), Wide (110rem)</li>
+      <li><strong>Page margin</strong> — Side padding (16–80px)</li>
+      <li><strong>Section spacing</strong> — Vertical gap between sections</li>
+      <li><strong>Corner radius</strong> — 0 for sharp, up to 24px for rounded</li>
+    </ul>
+
+    <h3>Cart</h3>
+    <p><strong>Free shipping threshold</strong> — Set the dollar amount for the free shipping progress bar in the cart drawer. Set to $0 to hide the bar.</p>
+
+    <h2 id="hero">Hero Section</h2>
+    <p>The full-viewport hero with centered text. Settings:</p>
+    <ul>
+      <li><strong>Badge</strong> — Small pill label above the heading (e.g., "Now Available")</li>
+      <li><strong>Heading</strong> — Rich text. Use <em>italic</em> to highlight a word in your accent color</li>
+      <li><strong>Description</strong> — Subtitle text</li>
+      <li><strong>Buttons</strong> — Primary (accent) and secondary (outline). Each with label + link</li>
+      <li><strong>Proof stats</strong> — Add blocks for social proof (e.g., "200k+ users")</li>
+    </ul>
+    <p>Tip: In the heading, wrap a word in italic to make it pop in your accent color. E.g., <code>Fully &lt;em&gt;optimized.&lt;/em&gt;</code></p>
+
+    <h2 id="features">Features Section</h2>
+    <p>3-column card grid with icons. Each block has:</p>
+    <ul>
+      <li><strong>Icon</strong> — Upload an SVG or image (24px). Falls back to a lightning bolt</li>
+      <li><strong>Heading</strong> — Feature title</li>
+      <li><strong>Text</strong> — Short description</li>
+    </ul>
+    <p>Cards use a 1px gap grid with dark backgrounds. Hover lightens the card.</p>
+
+    <h2 id="scroll-story">Scroll Story</h2>
+    <p>The signature section. A product image sticks to one side while feature steps scroll on the other. On desktop, the active step highlights as you scroll.</p>
+    <ul>
+      <li><strong>Image</strong> — Your product photo (sticky on desktop)</li>
+      <li><strong>Steps</strong> — Up to 8 blocks, each with a label, heading, and description</li>
+    </ul>
+    <p>On mobile, it stacks vertically with all steps visible.</p>
+
+    <h2 id="stats">Stats Section</h2>
+    <p>Animated number counters. Numbers count up when the section enters the viewport. Each block has:</p>
+    <ul>
+      <li><strong>Prefix</strong> — e.g., $ or #</li>
+      <li><strong>Number</strong> — The target value (supports decimals like 4.9)</li>
+      <li><strong>Suffix</strong> — e.g., +, %, k, d</li>
+      <li><strong>Label</strong> — Description below the number</li>
+    </ul>
+
+    <h2 id="ingredients">Ingredients Section</h2>
+    <p>Expandable card grid. Click a card to reveal more detail. Each block:</p>
+    <ul>
+      <li><strong>Name</strong> — Ingredient or feature name</li>
+      <li><strong>Benefit</strong> — One-line summary</li>
+      <li><strong>Detail</strong> — Expanded explanation shown on click</li>
+    </ul>
+
+    <h2 id="comparison">Comparison Table</h2>
+    <p>"Us vs. Them" table. Your column is highlighted in the accent color. Each row block:</p>
+    <ul>
+      <li><strong>Feature</strong> — Row label</li>
+      <li><strong>Your product</strong> — Check (✓), Cross (✗), or custom text</li>
+      <li><strong>Competitor</strong> — Same options</li>
+    </ul>
+
+    <h2 id="video-reviews">Video Reviews</h2>
+    <p>TikTok-style horizontal scroll of video testimonials. Each block:</p>
+    <ul>
+      <li><strong>Video</strong> — Upload a vertical video (9:16 aspect ratio). Autoplays on hover (desktop) or scroll (mobile)</li>
+      <li><strong>Image</strong> — Fallback if no video</li>
+      <li><strong>Name, Quote, Rating</strong> — Customer info shown below</li>
+    </ul>
+
+    <h2 id="faq">FAQ Section</h2>
+    <p>Accordion-style Q&amp;A. Each block has a question and a rich text answer. The + icon rotates to x when open.</p>
+
+    <h2 id="cta">CTA Section</h2>
+    <p>Call-to-action with large heading, subtitle, and button. Use italic in the heading for accent color highlighting.</p>
+
+    <h2 id="custom-liquid">Custom Liquid</h2>
+    <p>Add any custom Liquid, HTML, or JavaScript. Available as a section you can add to any page.</p>
+
+    <h2 id="product">Product Page</h2>
+    <p>The product page includes:</p>
+    <ul>
+      <li><strong>Image gallery</strong> — Thumbnail strip below the main image. Click to switch.</li>
+      <li><strong>Review rating</strong> — Configurable star rating + count (toggle on/off)</li>
+      <li><strong>Variant swatches</strong> — Pill-shaped selectors. Updates price and URL without reload</li>
+      <li><strong>Quantity selector</strong> — Custom +/- stepper</li>
+      <li><strong>AJAX add to cart</strong> — No page reload. Button shows "Adding..." → "Added! ✓"</li>
+      <li><strong>Cart drawer</strong> — Slides in from right with free shipping progress bar</li>
+      <li><strong>Sticky ATC bar</strong> — Appears when you scroll past the main button</li>
+      <li><strong>Trust badges</strong> — Add/remove via blocks. Custom icons supported</li>
+      <li><strong>Shipping info</strong> — Configurable text</li>
+      <li><strong>Low stock</strong> — Shows warning when inventory is below threshold (configurable)</li>
+      <li><strong>Payment icons</strong> — Automatically shows your enabled payment methods</li>
+    </ul>
+
+    <h2 id="selling-plans">Selling Plans (Subscribe &amp; Save)</h2>
+    <p>If your product has selling plans configured, Flavor automatically shows a one-time vs. subscription toggle with savings percentage. No app needed for the display — uses Shopify's native Selling Plans API.</p>
+
+    <h2 id="cart">Cart &amp; Drawer</h2>
+    <p>The AJAX cart drawer opens on add-to-cart. Features:</p>
+    <ul>
+      <li>Free shipping progress bar (threshold set in Theme Settings &gt; Cart)</li>
+      <li>Quantity +/- per item</li>
+      <li>Remove items</li>
+      <li>Live total updates</li>
+      <li>Checkout button with total</li>
+    </ul>
+    <p>Also opens when clicking the cart icon. The full cart page (<code>/cart</code>) is also styled as a fallback.</p>
+
+    <h2 id="collection">Collection Page</h2>
+    <p>Product grid with:</p>
+    <ul>
+      <li><strong>Faceted filtering</strong> — Slide-in drawer with checkbox filters and price range slider</li>
+      <li><strong>Sort dropdown</strong> — Custom styled (not native browser dropdown)</li>
+      <li><strong>Pagination</strong> — Previous / Page X of Y / Next</li>
+    </ul>
+    <p>Filters are powered by Shopify's storefront filtering API. Enable filters in <strong>Settings &gt; Search and discovery &gt; Filtering</strong>.</p>
+
+    <h2 id="blog">Blog &amp; Articles</h2>
+    <p>Blog listing shows posts in a card grid with featured images. Article pages use a centered single-column layout with full comment support.</p>
+
+    <h2 id="search">Search</h2>
+    <p>Two search experiences:</p>
+    <ul>
+      <li><strong>Predictive search</strong> — Click the search icon (or press <code>Cmd+K</code>) to open an instant search overlay with live results</li>
+      <li><strong>Search results page</strong> — Full page with product grid and article/page list, separated by type</li>
+    </ul>
+
+    <h2 id="colors">Colors</h2>
+    <p>Flavor uses two color schemes:</p>
+    <ul>
+      <li><strong>Primary</strong> — Background, surface (cards), text, text secondary, accent, border</li>
+      <li><strong>Alternate</strong> — Used when you toggle a section's "Color scheme" to Light</li>
+    </ul>
+    <p>The accent color drives buttons, badges, active states, and the announcement bar.</p>
+
+    <h2 id="typography">Typography</h2>
+    <p>Two font pickers: one for headings (display/impact) and one for body text. Both support Shopify's full font library. Adjust size scale per role.</p>
+
+    <h2 id="layout-settings">Layout</h2>
+    <ul>
+      <li><strong>Page width</strong> — Controls max content width</li>
+      <li><strong>Margins</strong> — Side padding</li>
+      <li><strong>Section spacing</strong> — Vertical rhythm between sections</li>
+      <li><strong>Corner radius</strong> — Applies to cards, buttons, inputs globally</li>
+    </ul>
+
+    <h2 id="localization">Localization</h2>
+    <p>Country/currency and language selectors appear automatically in the footer when you have multiple markets or languages configured in Shopify.</p>
+    <p>Enable markets in <strong>Settings &gt; Markets</strong>. Enable languages in <strong>Settings &gt; Languages</strong>.</p>
+  </main>
+</div>
+
+<footer class="footer">
+  &copy; 2026 Arif Dogan Studio. Flavor is a Shopify theme by <a href="https://arif.sh">Arif Dogan</a>.
+</footer>
+
+</body>
+</html>
